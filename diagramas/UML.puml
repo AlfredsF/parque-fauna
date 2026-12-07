@@ -1,0 +1,259 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+abstract class Animal {
+  - id : int
+  - nombre : String
+  - edad : int
+  - peso : double
+  - energia : int
+  - habitat : String
+  - cantidadAlimentos : int
+  + {static} COSTO_VOLAR : int = 15
+  + {static} COSTO_NADAR : int = 10
+  + {static} COSTO_CAMINAR : int = 5
+  + {static} COSTO_TREPAR : int = 12
+  + {static} COSTO_CORRER : int = 20
+  + {static} COSTO_BUCEAR : int = 18
+  + emitirSonido() : void
+  + obtenerTipoAnimal() : String
+  + copia() : Animal
+  + mostrarInformacion() : void
+  + descansar() : void
+  + descansar(minutos : int) : void
+  + alimentar() : void
+  + alimentar(cantidad : int) : void
+  + tieneEnergia(costo : int) : boolean
+  + ejecutarActividad(costo : int) : boolean
+}
+
+abstract class Mamifero {
+  - tipoPelaje : String
+}
+
+abstract class Ave {
+  - envergaduraAlas : double
+}
+
+abstract class Reptil {
+  - temperaturaCorporal : double
+}
+
+abstract class Pez {
+  - tipoAgua : String
+}
+
+abstract class Invertebrado {
+  - tipoExoesqueleto : String
+}
+
+interface Volador {
+  + volar() : void
+}
+interface Nadador {
+  + nadar() : void
+}
+interface Caminante {
+  + caminar() : void
+}
+interface Trepador {
+  + trepar() : void
+}
+interface Corredor {
+  + correr() : void
+}
+interface Buceador {
+  + bucear() : void
+}
+
+Animal <|-- Mamifero
+Animal <|-- Ave
+Animal <|-- Reptil
+Animal <|-- Pez
+Animal <|-- Invertebrado
+
+class Pato
+class Aguila
+class Pinguino
+class Ganso
+class Cisne
+class Avestruz
+class Flamenco
+class Pelicano
+class Tucan
+Ave <|-- Pato
+Ave <|-- Aguila
+Ave <|-- Pinguino
+Ave <|-- Ganso
+Ave <|-- Cisne
+Ave <|-- Avestruz
+Ave <|-- Flamenco
+Ave <|-- Pelicano
+Ave <|-- Tucan
+
+class Delfin
+class Foca
+class Elefante
+class Murcielago
+class Hipopotamo
+class Perro
+class Orca
+class Mono
+class Jaguar
+class Guepardo
+class Koala
+class Nutria
+class Caballo
+Mamifero <|-- Delfin
+Mamifero <|-- Foca
+Mamifero <|-- Elefante
+Mamifero <|-- Murcielago
+Mamifero <|-- Hipopotamo
+Mamifero <|-- Perro
+Mamifero <|-- Orca
+Mamifero <|-- Mono
+Mamifero <|-- Jaguar
+Mamifero <|-- Guepardo
+Mamifero <|-- Koala
+Mamifero <|-- Nutria
+Mamifero <|-- Caballo
+
+class TortugaTerrestre
+class Cocodrilo
+class Serpiente
+Reptil <|-- TortugaTerrestre
+Reptil <|-- Cocodrilo
+Reptil <|-- Serpiente
+
+class Tiburon
+Pez <|-- Tiburon
+
+class Pulpo
+Invertebrado <|-- Pulpo
+
+Volador <|.. Pato
+Nadador <|.. Pato
+Caminante <|.. Pato
+Volador <|.. Aguila
+Nadador <|.. Pinguino
+Caminante <|.. Pinguino
+Buceador <|.. Pinguino
+Caminante <|.. TortugaTerrestre
+Nadador <|.. Delfin
+Buceador <|.. Delfin
+Volador <|.. Ganso
+Nadador <|.. Ganso
+Caminante <|.. Ganso
+Volador <|.. Cisne
+Nadador <|.. Cisne
+Caminante <|.. Cisne
+Nadador <|.. Foca
+Caminante <|.. Foca
+Buceador <|.. Foca
+Caminante <|.. Elefante
+Corredor <|.. Elefante
+Volador <|.. Murcielago
+Caminante <|.. Avestruz
+Corredor <|.. Avestruz
+Nadador <|.. Tiburon
+Buceador <|.. Tiburon
+Nadador <|.. Cocodrilo
+Caminante <|.. Cocodrilo
+Buceador <|.. Cocodrilo
+Nadador <|.. Hipopotamo
+Caminante <|.. Hipopotamo
+Buceador <|.. Hipopotamo
+Volador <|.. Flamenco
+Caminante <|.. Flamenco
+Caminante <|.. Perro
+Corredor <|.. Perro
+Nadador <|.. Orca
+Buceador <|.. Orca
+Volador <|.. Pelicano
+Nadador <|.. Pelicano
+Caminante <|.. Pelicano
+Caminante <|.. Mono
+Trepador <|.. Mono
+Nadador <|.. Jaguar
+Caminante <|.. Jaguar
+Trepador <|.. Jaguar
+Corredor <|.. Jaguar
+Caminante <|.. Guepardo
+Corredor <|.. Guepardo
+Caminante <|.. Koala
+Trepador <|.. Koala
+Nadador <|.. Nutria
+Caminante <|.. Nutria
+Buceador <|.. Nutria
+Nadador <|.. Pulpo
+Buceador <|.. Pulpo
+Caminante <|.. Caballo
+Corredor <|.. Caballo
+Volador <|.. Tucan
+Trepador <|.. Tucan
+Caminante <|.. Serpiente
+Trepador <|.. Serpiente
+
+class ParqueFauna {
+  - animales : ArrayList<Animal>
+  - animalesPorId : HashMap<Integer, Animal>
+  - voladores : ArrayList<Volador>
+  - nadadores : ArrayList<Nadador>
+  - caminantes : ArrayList<Caminante>
+  - trepadores : ArrayList<Trepador>
+  - corredores : ArrayList<Corredor>
+  - buceadores : ArrayList<Buceador>
+  - ultimoId : int
+  + registrar(animal : Animal) : boolean
+  + buscarPorId(id : int) : Animal
+  + buscarPorNombre(nombre : String) : List<Animal>
+  + modificar(id : int, nombre : String, edad : int, peso : double, habitat : String) : boolean
+  + eliminar(id : int) : boolean
+  + listarAnimales() : List<Animal>
+  + clasificarPorTipo(tipo : String) : List<Animal>
+  + clasificarPorCapacidad(capacidad : String) : List<Animal>
+  + duplicar(id : int) : Animal
+  + animalesConVariasCapacidades() : List<Animal>
+  + calcularEstadisticas() : Estadisticas
+  + siguienteIdDisponible() : int
+  + limpiar() : void
+  + {static} capacidadesDe(animal : Animal) : List<String>
+}
+
+class Estadisticas {
+  - total : int
+  - promedioEdad : double
+  - promedioPeso : double
+  - promedioEnergia : double
+  + getTotal() : int
+  + getPromedioEdad() : double
+  + getPromedioPeso() : double
+  + getPromedioEnergia() : double
+  + resumen() : String
+}
+
+class CatalogoEspecies {
+  + {static} listar() : List<EspecieInfo>
+  + {static} buscar(clase : String) : EspecieInfo
+  + {static} crear(clase : String, id : int, nombre : String, edad : int, peso : double, energia : int, habitat : String, cantidadAlimentos : int, extra : String) : Animal
+}
+
+class MenuConsola {
+  + ejecutar() : void
+}
+
+class AppJavaFx {
+  + start(stage : Stage) : void
+}
+
+ParqueFauna o-- "0..*" Animal : administra
+ParqueFauna --> Estadisticas : calcula
+CatalogoEspecies ..> Animal : crea
+MenuConsola --> ParqueFauna : usa
+AppJavaFx --> ParqueFauna : usa
+AppJavaFx --> CatalogoEspecies : usa
+
+@enduml
