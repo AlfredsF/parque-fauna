@@ -1,0 +1,40 @@
+package modelo;
+
+import contratos.Buceador;
+import contratos.Nadador;
+
+public class Tiburon extends Pez implements Nadador, Buceador {
+
+    private static final String SONIDO = "Silencio... (no emite sonidos)";
+
+    public Tiburon(int id, String nombre, int edad, double peso, int energia,
+                   String habitat, int cantidadAlimentos, String tipoAgua) {
+        super(id, nombre, edad, peso, energia, habitat, cantidadAlimentos, tipoAgua);
+    }
+
+    @Override
+    public void nadar() {
+        realizarActividad(COSTO_NADAR, "nada");
+    }
+
+    @Override
+    public void bucear() {
+        realizarActividad(COSTO_BUCEAR, "bucea");
+    }
+
+    @Override
+    public void emitirSonido() {
+        System.out.println(getNombre() + ": " + SONIDO);
+    }
+
+    @Override
+    public String getSonido() {
+        return SONIDO;
+    }
+
+    @Override
+    public Tiburon copia() {
+        return new Tiburon(getId(), getNombre(), getEdad(), getPeso(), getEnergia(),
+                getHabitat(), getCantidadAlimentos(), getTipoAgua());
+    }
+}
